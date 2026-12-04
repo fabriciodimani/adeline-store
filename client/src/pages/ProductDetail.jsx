@@ -119,28 +119,19 @@ export default function ProductDetail() {
 
   useEffect(() => {
     setProduct(null);
-    if (preview) {
-      apiGet("/api/admin/products", true)
-        .then((data) => {
-          const list = Array.isArray(data?.items) ? data.items : [];
-          setProduct(list.find((p) => String(p._id) === String(id)) || null);
-        })
-        .catch(() => setProduct(null));
-    } else {
-      apiGet(`/api/products/${id}`)
-        .then((data) => setProduct(data.item || data))
-        .catch(() => setProduct(null));
-    }
-  }, [id, preview]);
+    apiGet(`/api/products/${id}`)
+      .then((data) => setProduct(data.item || data))
+      .catch(() => setProduct(null));
+  }, [id]);
 
   useEffect(() => {
-    apiGet(preview ? "/api/admin/products" : "/api/products", preview)
+    apiGet("/api/products")
       .then((data) => {
         const list = Array.isArray(data?.items) ? data.items : data;
-        setRelatedPool(Array.isArray(list) ? list : []);
+        setRelatedPool(Array.isArray(list) ? list.filter(p => p.publicado !== false) : []);
       })
       .catch(() => setRelatedPool([]));
-  }, [preview]);
+  }, []);
 
   useEffect(() => {
     const first = product?.variants?.[0];
