@@ -3,6 +3,7 @@ import { Link, useSearchParams } from "react-router-dom";
 import { apiGet } from "../api.js";
 import ProductCard from "../components/ProductCard.jsx";
 import AdelineFooter from "../components/AdelineFooter.jsx";
+import { useAdminPreview } from "../components/AdminPreviewContext.jsx";
 
 const PAGE_SIZE = 28;
 
@@ -14,10 +15,10 @@ function normalizeText(value) {
     .replace(/[\u0300-\u036f]/g, "");
 }
 
-function sortProducts(products) {
+function sortProducts(products, preview = false) {
   const source = Array.isArray(products) ? products : [];
 
-  const published = source.filter((p) => p.publicado !== false);
+  const published = preview ? source : source.filter((p) => p.publicado !== false);
 
   return [...published].sort((a, b) => {
     const da = new Date(a?.createdAt || 0).getTime();
@@ -77,6 +78,7 @@ function getPageNumbers(totalPages, currentPage) {
 }
 
 export default function Shop() {
+  const { preview } = useAdminPreview();
   const [searchParams] = useSearchParams();
 
   const categoria = searchParams.get("categoria") || "";
@@ -94,7 +96,7 @@ export default function Shop() {
   useEffect(() => {
     setLoading(true);
 
-    apiGet("/api/products")
+    apiGet(preview ? "/api/admin/products" : "/api/products", preview)
       .then((data) => {
         const list = Array.isArray(data?.items) ? data.items : data;
         setProducts(Array.isArray(list) ? list : []);
@@ -105,14 +107,14 @@ export default function Shop() {
       .finally(() => {
         setLoading(false);
       });
-  }, []);
+  }, [preview]);
 
   useEffect(() => {
     setPage(1);
   }, [categoria, search]);
 
   const visibleProducts = useMemo(() => {
-    const ordered = sortProducts(products);
+    const ordered = sortProducts(products, preview);
 
     return ordered.filter((p) => {
       return (
@@ -120,7 +122,7 @@ export default function Shop() {
         productMatchesSearch(p, search)
       );
     });
-  }, [products, categoria, search]);
+  }, [products, categoria, search, preview]);
 
   const totalPages = Math.max(1, Math.ceil(visibleProducts.length / PAGE_SIZE));
 
@@ -193,11 +195,12 @@ export default function Shop() {
           <>
             <section className="adeline-shop-grid">
               {paginatedProducts.map((product) => (
-                <ProductCard
-                  key={product._id || product.codigo}
-                  product={product}
-                  compact
-                />
+                <div className="ad-preview-product" key={product._id || product.codigo}>
+                  {preview && product.publicado === false && (
+                    <span className="ad-preview-hidden-badge">NO PUBLICADO</span>
+                  )}
+                  <ProductCard product={product} compact />
+                </div>
               ))}
             </section>
 

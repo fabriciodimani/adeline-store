@@ -6,6 +6,7 @@ import { mockProducts } from "../mockProducts.js";
 import ProductCard from "../components/ProductCard.jsx";
 import { getProductImages } from "../utils/productImages.js";
 import { getOffer } from "../utils/offer.js";
+import { useAdminPreview } from "../components/AdminPreviewContext.jsx";
 
 const money = (n) => Number(n || 0).toLocaleString("es-AR");
 
@@ -102,6 +103,7 @@ function getSwatchColor(color) {
 }
 
 export default function ProductDetail() {
+  const { preview } = useAdminPreview();
   const { id } = useParams();
   const navigate = useNavigate();
 
@@ -116,27 +118,29 @@ export default function ProductDetail() {
   const [activeTab, setActiveTab] = useState("descripcion");
 
   useEffect(() => {
-    const fallback =
-      mockProducts.find((p) => String(p._id) === String(id)) || mockProducts[0];
-
-    apiGet(`/api/products/${id}`)
-      .then((data) => setProduct(data.item || data))
-      .catch(() => setProduct(fallback));
-  }, [id]);
+    setProduct(null);
+    if (preview) {
+      apiGet("/api/admin/products", true)
+        .then((data) => {
+          const list = Array.isArray(data?.items) ? data.items : [];
+          setProduct(list.find((p) => String(p._id) === String(id)) || null);
+        })
+        .catch(() => setProduct(null));
+    } else {
+      apiGet(`/api/products/${id}`)
+        .then((data) => setProduct(data.item || data))
+        .catch(() => setProduct(null));
+    }
+  }, [id, preview]);
 
   useEffect(() => {
-    apiGet("/api/products")
+    apiGet(preview ? "/api/admin/products" : "/api/products", preview)
       .then((data) => {
         const list = Array.isArray(data?.items) ? data.items : data;
-
-        if (Array.isArray(list)) {
-          setRelatedPool(list);
-        }
+        setRelatedPool(Array.isArray(list) ? list : []);
       })
-      .catch(() => {
-        setRelatedPool(mockProducts);
-      });
-  }, []);
+      .catch(() => setRelatedPool([]));
+  }, [preview]);
 
   useEffect(() => {
     const first = product?.variants?.[0];
@@ -182,7 +186,7 @@ export default function ProductDetail() {
   const offer = getOffer(product);
 
   const handleAdd = () => {
-    if (!canBuy) return;
+    if (preview || !canBuy) return;
 
     addToCart({
       productId: product._id,
@@ -208,14 +212,14 @@ export default function ProductDetail() {
   const handleBuyNow = (e) => {
     e.preventDefault();
 
-    if (!canBuy) return;
+    if (preview || !canBuy) return;
 
     handleAdd();
     navigate("/carrito");
   };
 
   if (!product) {
-    return <main className="container loading-page">Cargando producto…</main>;
+    return <main className="container loading-page">Cargando producto o no disponible…</main>;
   }
 
   const prevImage = () => {
@@ -406,7 +410,7 @@ export default function ProductDetail() {
 
             <button
               className="add-cart"
-              disabled={!canBuy}
+              disabled={preview || !canBuy}
               onClick={handleAdd}
               type="button"
             >
@@ -414,7 +418,7 @@ export default function ProductDetail() {
             </button>
           </div>
 
-          <Link className="buy-now" to="/carrito" onClick={handleBuyNow}>
+          <Link className="buy-now" to={preview ? "#" : "/carrito"} onClick={handleBuyNow} aria-disabled={preview} style={preview ? {pointerEvents:"none",opacity:0.5} : undefined}>
             COMPRAR AHORA →
           </Link>
 

@@ -320,6 +320,10 @@ export default function AdminProducts() {
         </div>
 
         <div className="admin-products-actions">
+          <Link to="/tienda" className="admin-top-btn ad-preview-admin-btn">
+            👁 VER TIENDA COMO ADMINISTRADOR
+          </Link>
+
           <Link to="/admin/pedidos" className="admin-top-btn">
             Ver pedidos
           </Link>
