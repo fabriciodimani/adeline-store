@@ -1,0 +1,73 @@
+/* ADELINE — detalles editoriales, sin modificar estilos globales ni backend */
+.adeline-home-modern .adeline-hero-panel h1 .ad-hero-word {
+  display:block; width:auto; margin:0; color:inherit; font:inherit;
+  line-height:inherit; letter-spacing:inherit; text-transform:inherit;
+}
+/* Evita que la animación de STREET STYLE altere el tamaño de las letras. */
+.adeline-home-modern .adeline-hero-panel h1 { font-size:clamp(58px,7.2vw,112px); }
+.adeline-home-modern .adeline-hero-panel h1 .ad-hero-word { font-size:inherit!important; }
+.ad-announcement { height:30px; background:#292725; color:#fff; overflow:hidden; display:flex; align-items:center; }
+.ad-announcement-track { display:flex; align-items:center; flex:0 0 auto; width:max-content; gap:26px; white-space:nowrap; animation:ad-announcement-scroll 26s linear infinite; }
+.ad-announcement-track span { font-family:Arial,sans-serif; font-size:9px; letter-spacing:.19em; }
+.ad-announcement-dot { color:#c1b3a5; font-size:7px!important; }
+@keyframes ad-announcement-scroll { to { transform:translateX(-50%); } }
+@media (hover:hover) { .ad-announcement:hover .ad-announcement-track { animation-play-state:paused; } }
+.ad-product-card { position:relative; }
+.ad-product-visual {position:relative;}
+.ad-product-img-wrap .ad-product-img.hover { pointer-events:none; }
+.ad-product-visual:not(.has-second-image) .ad-product-img-wrap:hover .ad-product-img.main {opacity:1;transform:scale(1.025);}
+@media (hover:hover) {
+ .ad-product-card:hover .ad-product-img-wrap .ad-product-img.hover {opacity:1;transform:scale(1.055)}
+ .ad-product-card:hover .ad-product-img-wrap .ad-product-img.main {opacity:0;transform:scale(1.055)}
+}
+/* El botón aparece al pasar el mouse y siempre está disponible con teclado o en celular. */
+.ad-product-quick-button {position:absolute; bottom:12px; left:0; right:0; margin:auto; transform:translateY(10px); opacity:0; pointer-events:none; z-index:6; width:calc(100% - 20px); min-height:37px; background:rgba(255,255,255,.95); border:1px solid #e5e0db; color:#222; letter-spacing:.14em; font-size:10px; font-weight:700; cursor:pointer; transition:opacity .25s ease, transform .3s ease; }
+.ad-product-card:hover .ad-product-quick-button,.ad-product-quick-button:focus-visible {opacity:1; pointer-events:auto; transform:translateY(0)}
+@media (hover:none) { .ad-product-quick-button { position:relative; top:auto; transform:none; opacity:1; pointer-events:auto; width:100%; margin:5px 0 0; min-height:35px; font-size:9px; background:#f7f5f3; } }
+.ad-qv-backdrop {position:fixed;inset:0;z-index:9999;background:rgba(13,13,13,.72);display:flex;align-items:center;justify-content:center;padding:18px;animation:ad-qv-in .22s ease both;}
+@keyframes ad-qv-in {from {opacity:0} to {opacity:1}}
+.ad-qv-dialog {position:relative;background:#fff;color:#24211f;width:min(780px,100%);max-height:min(92vh,850px);overflow-y:auto;display:grid;grid-template-columns:48% 52%;box-shadow:0 14px 50px #0003;}
+.ad-qv-close {position:absolute;right:12px;top:8px;z-index:4;background:#fff;border:0;font-size:30px;width:38px;height:38px;line-height:1;cursor:pointer;}
+.ad-qv-photo {min-height:390px;background:#f5f3f1;overflow:hidden;}
+.ad-qv-photo img {width:100%;height:100%;max-height:650px;object-fit:cover;display:block;}
+.ad-qv-body {padding:48px 35px 30px; display:flex; flex-direction:column; align-items:stretch;}
+.ad-qv-body small {font-size:10px;letter-spacing:.17em;color:#82786e;}
+.ad-qv-body h2 {font-family:Georgia,serif;font-weight:400;font-size:clamp(25px,3vw,36px);line-height:1.15;margin:15px 0 15px;}
+.ad-qv-body s {font-size:12px;color:#888;}
+.ad-qv-price {font-size:18px;margin:7px 0 18px;}
+.ad-qv-description {font-size:13px;line-height:1.65;color:#6f6862;max-height:95px;overflow:auto;margin-bottom:22px;}
+.ad-qv-body label {font-size:11px;letter-spacing:.08em;margin:13px 0 7px;}
+.ad-qv-body select {height:43px;border:1px solid #d7d3cf;padding:0 10px;background:white;color:#272320;}
+.ad-qv-actions {display:grid;gap:10px;margin-top:26px;}
+.ad-qv-actions button,.ad-qv-actions a {min-height:44px;display:flex;align-items:center;justify-content:center;padding:12px;text-align:center;font-size:10px;letter-spacing:.09em;text-decoration:none;cursor:pointer;}
+.ad-qv-actions button {background:#24211f;color:#fff;border:1px solid #24211f;}
+.ad-qv-actions button:disabled {opacity:.4;cursor:not-allowed;}
+.ad-qv-actions a {background:#fff;color:#24211f;border:1px solid #bfb8b1;}
+.ad-qv-notice {font-size:12px;color:#3e6a49;margin:12px 0 0;}
+.ad-qv-sold-out {font-size:13px;color:#746d66;}
+.ad-looks-section {max-width:1280px;margin:20px auto 72px;padding:35px 22px;}
+.ad-looks-heading {text-align:center;margin-bottom:28px;}
+.ad-looks-heading>span {font-size:10px;letter-spacing:.2em;color:#857a71;}
+.ad-looks-heading h2 {font-family:Georgia,serif;font-weight:400;font-size:clamp(32px,4.4vw,55px);margin:10px 0 8px;}
+.ad-looks-heading p {font-size:13px;color:#827870;}
+.ad-looks-grid {display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:22px;}
+.ad-look-card {min-width:0;}
+.ad-look-images {display:grid;grid-template-columns:1fr 1fr;gap:6px;background:#f3f0ed;}
+.ad-look-images a {aspect-ratio:3/4;overflow:hidden;}
+.ad-look-images img {width:100%;height:100%;object-fit:cover;transition:transform .65s ease;}
+@media (hover:hover) {.ad-look-images a:hover img {transform:scale(1.055)}}
+.ad-look-caption {display:flex;justify-content:space-between;gap:12px;align-items:center;padding:18px 3px;}
+.ad-look-caption small {letter-spacing:.14em;color:#8a8178;font-size:9px;}
+.ad-look-caption p {font-size:13px;margin:5px 0 0;}
+.ad-look-caption>a {font-size:10px;letter-spacing:.08em;color:#222;text-decoration:underline;text-underline-offset:4px;white-space:nowrap;}
+@media (max-width:680px){
+ .ad-qv-dialog {grid-template-columns:1fr;max-width:430px;}
+ .ad-qv-photo {min-height:0;height:min(43vh,320px);}
+ .ad-qv-body {padding:25px 24px;}
+ .ad-looks-grid {grid-template-columns:1fr;gap:26px;}
+ .ad-look-caption {align-items:flex-start;}
+ .adeline-home-modern .adeline-hero-panel h1 {font-size:clamp(42px,11vw,68px)}
+}
+@media (prefers-reduced-motion:reduce){.ad-announcement-track {animation:none}.ad-qv-backdrop {animation:none}.ad-look-images img {transition:none}}
+
+@media (hover:none){.ad-product-img-wrap:hover .ad-product-img.main {opacity:1;transform:none}.ad-product-img-wrap:hover .ad-product-img.hover {opacity:0;transform:none}}

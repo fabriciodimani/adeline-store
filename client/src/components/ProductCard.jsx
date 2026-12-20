@@ -2,11 +2,13 @@ import { useState } from "react";
 import { Link } from "react-router-dom";
 import { getProductImages } from "../utils/productImages.js";
 import { getOffer } from "../utils/offer.js";
+import ProductQuickView from "./ProductQuickView.jsx";
+import "../styles/adeline-discovery.css";
 
 const money = (n) => Number(n || 0).toLocaleString("es-AR");
 
 export default function ProductCard({ product }) {
-  const [hoverReady, setHoverReady] = useState(false);
+  const [quickOpen, setQuickOpen] = useState(false);
 
   const stock = (product.variants || []).reduce(
     (acc, v) => acc + Number(v.stock || 0),
@@ -20,10 +22,10 @@ export default function ProductCard({ product }) {
 
   return (
     <article className="ad-product-card">
+      <div className={`ad-product-visual${hoverImg ? " has-second-image" : ""}`}>
       <Link
         to={`/producto/${product._id}`}
         className="ad-product-img-wrap"
-        onMouseEnter={() => setHoverReady(true)}
       >
         {stock <= 0 && <span className="ad-product-tag dark">SIN STOCK</span>}
         {offer.active && <span className="ad-offer-card-badge">{offer.percent}% OFF</span>}
@@ -39,7 +41,7 @@ export default function ProductCard({ product }) {
           }}
         />
 
-        {hoverImg && hoverReady && (
+        {hoverImg && (
           <img
             className="ad-product-img hover"
             src={hoverImg}
@@ -53,6 +55,8 @@ export default function ProductCard({ product }) {
           />
         )}
       </Link>
+      <button className="ad-product-quick-button" type="button" onClick={() => setQuickOpen(true)} aria-label={`Vista rápida de ${product.nombre}`}>VISTA RÁPIDA</button>
+      </div>
 
       <div className="ad-product-info">
         <p className="ad-product-name">{product.nombre}</p>
@@ -64,6 +68,7 @@ export default function ProductCard({ product }) {
         {offer.active && offer.note && <p className="ad-offer-note">{offer.note}</p>}
         {offer.transfer > 0 && <p className="ad-offer-transfer">${money(offer.transfer)} con transferencia</p>}
       </div>
+      {quickOpen && <ProductQuickView product={product} onClose={() => setQuickOpen(false)} />}
     </article>
   );
 }
