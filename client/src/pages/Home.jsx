@@ -4,6 +4,7 @@ import { apiGet } from "../api.js";
 import { mockProducts } from "../mockProducts.js";
 import ProductCard from "../components/ProductCard.jsx";
 import AdelineFooter from "../components/AdelineFooter.jsx";
+import "../styles/adeline-motion.css";
 
 const editorialImages = {
   hero: "/brand/hero.jpeg",
@@ -94,6 +95,25 @@ export default function Home() {
 
   const newIn = useMemo(() => pickProducts(products, 6), [products]);
 
+  // Aparición progresiva solamente cuando el elemento entra en pantalla.
+  useEffect(() => {
+    const nodes = document.querySelectorAll(".adeline-home-modern .ad-reveal");
+    if (!nodes.length) return;
+    if (!('IntersectionObserver' in window) || window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+      nodes.forEach((node) => node.classList.add('ad-visible'));
+      return;
+    }
+    const observer = new IntersectionObserver((entries) => {
+      entries.forEach(({ target, isIntersecting }) => {
+        if (!isIntersecting) return;
+        target.classList.add('ad-visible');
+        observer.unobserve(target);
+      });
+    }, { threshold: 0.08, rootMargin: '0px 0px 40px 0px' });
+    nodes.forEach((node) => observer.observe(node));
+    return () => observer.disconnect();
+  }, [newIn]);
+
   return (
     <>
       <main className="adeline-home-modern">
@@ -109,9 +129,9 @@ export default function Home() {
             <span>Looks que te acompañan de día y de noche.</span>
 
             <div className="adeline-hero-actions">
-              <Link to="/tienda" className="adeline-btn-light">
-                COMPRAR AHORA
-              </Link>
+              <a href="#coleccion" className="adeline-btn-light adeline-discover-link">
+                DESCUBRIR MI COLECCIÓN <span aria-hidden="true">↗</span>
+              </a>
             </div>
           </div>
         </section>
@@ -120,7 +140,7 @@ export default function Home() {
           {collectionTiles.map((item) => (
             <Link
               to={categoryUrl(item.category)}
-              className="adeline-collection-tile"
+              className="adeline-collection-tile ad-reveal"
               key={item.title}
             >
               <img src={item.image} alt={item.title} loading="lazy" />
@@ -134,13 +154,13 @@ export default function Home() {
         </section>
 
         <section className="adeline-new-in" id="tienda">
-          <div className="adeline-section-title">
+          <div className="adeline-section-title ad-reveal">
             <span />
             <h2>New In</h2>
             <Link to="/tienda">VER TODO</Link>
           </div>
 
-          <div className="adeline-products-row">
+          <div className="adeline-products-row ad-reveal">
             {newIn.map((product) => (
               <ProductCard
                 key={product._id || product.codigo}
@@ -155,7 +175,7 @@ export default function Home() {
           </div>
         </section>
 
-        <section className="adeline-benefits-modern">
+        <section className="adeline-benefits-modern ad-reveal">
           <article>
             <div>▱</div>
             <b>ENVÍOS A TODO EL PAÍS</b>
@@ -181,7 +201,7 @@ export default function Home() {
           </article>
         </section>
 
-        <section className="adeline-club-section">
+        <section className="adeline-club-section ad-reveal">
           <div
             className="adeline-club-photo"
             style={{ backgroundImage: `url(${editorialImages.club})` }}
