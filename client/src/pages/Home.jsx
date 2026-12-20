@@ -125,12 +125,12 @@ export default function Home() {
 
           <div className="adeline-hero-panel">
             <p>NUEVA COLECCIÓN</p>
-            <h1>Street Style</h1>
+            <h1><span className="ad-hero-word">Street</span> <span className="ad-hero-word">Style</span></h1>
             <span>Looks que te acompañan de día y de noche.</span>
 
             <div className="adeline-hero-actions">
               <a href="#coleccion" className="adeline-btn-light adeline-discover-link">
-                DESCUBRIR MI COLECCIÓN <span aria-hidden="true">↗</span>
+                VER COLECCIÓN
               </a>
             </div>
           </div>

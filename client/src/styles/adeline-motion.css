@@ -1,29 +1,34 @@
-/* ADELINE — animaciones editoriales discretas. No reemplaza styles.css. */
+/* ADELINE — v2: movimiento editorial visible, sin modificar styles.css global. */
+#coleccion { scroll-margin-top: 86px; }
+.adeline-home-modern .adeline-discover-link { display: inline-flex; align-items: center; text-decoration: none; letter-spacing: .055em; }
+.adeline-home-modern .adeline-hero-panel h1 .ad-hero-word { display: block; }
+.adeline-home-modern .adeline-collection-tile { overflow: hidden; }
+.adeline-home-modern .adeline-collection-tile > div > span { position: relative; display: inline-block; }
+.adeline-home-modern .adeline-collection-tile > div > span::after { content: ''; position:absolute; left:0; right:0; bottom:-3px; height:1px; background:currentColor; transform:scaleX(0); transform-origin:left; transition:transform .4s ease; }
+.adeline-home-modern .adeline-collection-tile:hover > div > span::after { transform:scaleX(1); }
 @media (prefers-reduced-motion: no-preference) {
-  html { scroll-behavior: smooth; }
-  .adeline-home-modern .adeline-hero-image { animation: ad-editorial-photo 1.8s cubic-bezier(.2,.7,.25,1) both; }
-  .adeline-home-modern .adeline-hero-panel > * { animation: ad-editorial-enter .85s ease both; }
-  .adeline-home-modern .adeline-hero-panel > :nth-child(2) { animation-delay: .13s; }
-  .adeline-home-modern .adeline-hero-panel > :nth-child(3) { animation-delay: .25s; }
-  .adeline-home-modern .adeline-hero-panel > :nth-child(4) { animation-delay: .35s; }
-  .adeline-home-modern .ad-reveal { opacity: 0; transform: translateY(18px); transition: opacity .72s ease, transform .72s cubic-bezier(.2,.7,.2,1); }
-  .adeline-home-modern .ad-reveal.ad-visible { opacity: 1; transform: none; }
-  .adeline-home-modern .adeline-collection-tile:nth-child(2) { transition-delay: .06s; }
-  .adeline-home-modern .adeline-collection-tile:nth-child(3) { transition-delay: .12s; }
-  .adeline-home-modern .adeline-collection-tile:nth-child(4) { transition-delay: .18s; }
-  .adeline-home-modern .adeline-collection-tile img { transition: transform .8s cubic-bezier(.2,.7,.2,1), opacity .6s ease; }
-  .ad-product-card .ad-product-img { transition: opacity .4s ease, transform .7s cubic-bezier(.2,.7,.2,1); }
-  .ad-product-card:hover .ad-product-img.main { transform: scale(1.055); }
-  .adeline-discover-link { transition: transform .3s ease, background-color .3s ease, color .3s ease, border-color .3s ease; }
-  .adeline-discover-link:hover { transform: translateY(-3px); }
-  @keyframes ad-editorial-enter { from {opacity:0; transform:translateY(17px)} to {opacity:1; transform:none} }
-  @keyframes ad-editorial-photo { from {opacity:.65; transform:scale(1.045)} to {opacity:1; transform:scale(1)} }
+ html { scroll-behavior: smooth; }
+ .adeline-home-modern .adeline-hero-image { animation:ad-hero-reveal 1.65s cubic-bezier(.18,.65,.18,1) both; }
+ .adeline-home-modern .adeline-hero-panel > p {animation:ad-slide-in .72s .08s both; }
+ .adeline-home-modern .adeline-hero-panel h1 .ad-hero-word:first-child { animation:ad-slide-in .85s .22s both; }
+ .adeline-home-modern .adeline-hero-panel h1 .ad-hero-word:last-child { animation:ad-slide-in .85s .44s both; }
+ .adeline-home-modern .adeline-hero-panel > span { animation:ad-slide-in .75s .68s both; }
+ .adeline-home-modern .adeline-hero-actions { animation:ad-slide-in .75s .83s both; }
+ .adeline-home-modern .ad-reveal { opacity:0; transform:translateY(42px); transition:opacity .85s ease,transform .95s cubic-bezier(.18,.7,.16,1); }
+ .adeline-home-modern .ad-reveal.ad-visible {opacity:1; transform:translateY(0); }
+ .adeline-home-modern .adeline-collection-tile:nth-child(2) {transition-delay:.13s;}
+ .adeline-home-modern .adeline-collection-tile:nth-child(3) {transition-delay:.26s;}
+ .adeline-home-modern .adeline-collection-tile:nth-child(4) {transition-delay:.39s;}
+ .adeline-home-modern .adeline-collection-tile img {transition:transform .95s cubic-bezier(.2,.65,.2,1),filter .7s ease;}
+ .adeline-home-modern .adeline-collection-tile:hover img {transform:scale(1.095);}
+ .adeline-home-modern .ad-product-card .ad-product-img {transition:transform .8s cubic-bezier(.2,.7,.2,1),opacity .4s ease;}
+ .adeline-home-modern .ad-product-card:hover .ad-product-img {transform:scale(1.06);}
+ .adeline-home-modern .adeline-discover-link { transition:transform .35s ease,background-color .35s ease,color .35s ease; }
+ .adeline-home-modern .adeline-discover-link:hover {transform:translateY(-4px);}
+ @keyframes ad-slide-in {from{opacity:0;transform:translateY(29px)}to{opacity:1;transform:translateY(0)}}
+ @keyframes ad-hero-reveal {from{opacity:.55;transform:scale(1.07)}to{opacity:1;transform:scale(1)}}
 }
-.adeline-discover-link { text-decoration:none; gap: 12px; }
-.adeline-discover-link span { display:inline-block; transition: transform .25s ease; }
-.adeline-discover-link:hover span { transform:translate(2px,-2px); }
-#coleccion { scroll-margin-top: 85px; }
 @media (prefers-reduced-motion: reduce) {
-  .adeline-home-modern .ad-reveal { opacity:1 !important; transform:none !important; transition:none !important; }
-  .adeline-home-modern .adeline-hero-panel > *, .adeline-home-modern .adeline-hero-image { animation:none !important; }
+ .adeline-home-modern .ad-reveal {opacity:1!important;transform:none!important;transition:none!important;}
+ .adeline-home-modern .adeline-hero-panel *, .adeline-home-modern .adeline-hero-image {animation:none!important;}
 }
