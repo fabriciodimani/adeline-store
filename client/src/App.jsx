@@ -13,6 +13,9 @@ import OrderConfirmed from "./pages/OrderConfirmed.jsx";
 import Login from "./pages/Login.jsx";
 import AdminProducts from "./pages/AdminProducts.jsx";
 import AdminOrders from "./pages/AdminOrders.jsx";
+import AdminStockReport from "./pages/AdminStockReport.jsx";
+import AdminVisits from "./pages/AdminVisits.jsx";
+import VisitTracker from "./components/VisitTracker.jsx";
 
 const API = import.meta.env.VITE_API_URL || "http://localhost:4000";
 function isAdminRoute(pathname) {
@@ -88,12 +91,13 @@ export default function App() {
   if (launchIsActive && !adminRoute && !preview) {
     // No mostrar la tienda durante la comprobación: fallo cerrado.
     return (!checkMatches || previewCheck.status === "loading")
-      ? <main className="ad-preview-loading" aria-label="Cargando lanzamiento" />
-      : <LaunchCountdown remainingMs={LAUNCH_AT - now} />;
+      ? <><VisitTracker /><main className="ad-preview-loading" aria-label="Cargando lanzamiento" /></>
+      : <><VisitTracker /><LaunchCountdown remainingMs={LAUNCH_AT - now} /></>;
   }
 
   return (
     <AdminPreviewContext.Provider value={{ preview }}>
+      <VisitTracker />
       {preview && (
         <div className="ad-preview-banner">
           <span>VISTA PREVIA ADMIN · El público sigue viendo la cuenta regresiva</span>
@@ -111,6 +115,8 @@ export default function App() {
         <Route path="/login" element={<Login />} />
         <Route path="/admin/productos" element={<AdminOnly><AdminProducts /></AdminOnly>} />
         <Route path="/admin/pedidos" element={<AdminOnly><AdminOrders /></AdminOnly>} />
+        <Route path="/admin/informes/stock" element={<AdminOnly><AdminStockReport /></AdminOnly>} />
+        <Route path="/admin/visitas" element={<AdminOnly><AdminVisits /></AdminOnly>} />
         <Route path="/admin" element={<Navigate to="/admin/productos" replace />} />
         <Route path="*" element={<Navigate to="/" replace />} />
       </Routes>

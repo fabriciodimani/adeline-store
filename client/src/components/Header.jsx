@@ -175,6 +175,8 @@ export default function Header() {
         <div className="ad-header-right">
           {isAdmin && (
             <>
+              <Link className="ad-admin-mini" to="/admin/informes/stock">Stock</Link>
+              <Link className="ad-admin-mini" to="/admin/visitas">Visitas</Link>
               <Link className="ad-admin-mini" to="/admin/productos">
                 Productos
               </Link>
@@ -242,6 +244,13 @@ export default function Header() {
             )}
 
             <nav className="ad-menu-nav">
+              {isAdmin && (
+                <>
+                  <Link to="/admin/productos" onClick={closeMenu}>ADMIN · PRODUCTOS</Link>
+                  <Link to="/admin/informes/stock" onClick={closeMenu}>INFORME STOCK</Link>
+                  <Link to="/admin/visitas" onClick={closeMenu}>VISITAS</Link>
+                </>
+              )}
               <Link to={categoryUrl("NEW IN")} onClick={closeMenu}>
                 NEW IN
               </Link>

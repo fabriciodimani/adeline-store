@@ -324,6 +324,8 @@ export default function AdminProducts() {
             👁 VER TIENDA COMO ADMINISTRADOR
           </Link>
 
+          <Link to="/admin/informes/stock" className="admin-top-btn">Stock valorizado</Link>
+          <Link to="/admin/visitas" className="admin-top-btn">Visitas</Link>
           <Link to="/admin/pedidos" className="admin-top-btn">
             Ver pedidos
           </Link>
